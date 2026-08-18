@@ -11,27 +11,22 @@ import java.io.IOException;
 
 @WebServlet("/register")
 public class RegisterController extends HttpServlet {
+    private StudentService studentService = new StudentService();
+
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        int id = Integer.parseInt(request.getParameter("id"));
+        String name = request.getParameter("name");
+        String email = request.getParameter("email");
+        long redgno = Long.parseLong(request.getParameter("redgno"));
+        String password = request.getParameter("password");
 
-        int id =Integer.parseInt(req.getParameter("id"));
-        System.out.println(id);
-        String name = req.getParameter("username");
-        System.out.println(name);
-        String email = req.getParameter("email");
-        System.out.println(email);
-        int redgno = Integer.parseInt(req.getParameter("redgno"));
-        System.out.println(redgno);
-        String password = req.getParameter("password");
-        System.out.println(password);
-        StudentService sts = new StudentService();
-        if(sts.register(id,name,email,redgno,password)){
-            resp.sendRedirect("login.html");
+        boolean isRegistered = studentService.register(id, name, email, redgno, password);
+
+        if (isRegistered) {
+            response.sendRedirect("login.html?msg=registered");
+        } else {
+            response.sendRedirect("register.html?error=failed");
         }
-
-
-
-
-
     }
 }
